@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="" content="width=device-width, initial-scale=1.0">
+<title>VoiceFlow — Text to Speech</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js"></script>
+</head>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light theme">
+      <div class="knob" id="knob">🌙</div>
+    </button>
+    <div class="logo">
+      <div class="logo-icon">🎙️</div>
+      <span class="logo-name">VoiceFlow</span>
+    </div>
+    <p>Transform your text into natural speech</p>
+  </header>
+
+  <div class="card">
+
+    <!-- Language & Voice -->
+    <div class="controls-row">
+      <div>
+        <label>🌍 Language</label>
+        <select id="langSel" onchange="updateVoices()"></select>
+      </div>
+      <div>
+        <label>🎤 Voice</label>
+        <select id="voiceSel"><option>Loading voices...</option></select>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div>
+      <label>👤 Voice Gender</label>
+      <div class="gender-toggle">
+        <button class="gender-btn active-all" id="gAll"    onclick="setGender('all')">🔀 All</button>
+        <button class="gender-btn"            id="gMale"   onclick="setGender('male')">♂ Male</button>
+        <button class="gender-btn"            id="gFemale" onclick="setGender('female')">♀ Female</button>
+      </div>
+      <div class="voice-count" id="voiceCount"></div>
+    </div>
+
+    <!-- Speed & Pitch -->
+    <div class="controls-row">
+      <div class="slider-wrap">
+        <label>⚡ Speed <span class="slider-val" id="rateVal">1.0×</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"
+          oninput="document.getElementById('rateVal').textContent=parseFloat(this.value).toFixed(1)+'×'">
+      </div>
+      <div class="slider-wrap">
+        <label>🎵 Pitch <span class="slider-val" id="pitchVal">1.0</span></label>
+        <input type="range" id="pitch" min="0" max="2" step="0.1" value="1"
+          oninput="document.getElementById('pitchVal').textContent=parseFloat(this.value).toFixed(1)">
+      </div>
+    </div>
+
+    <!-- Volume -->
+    <div style="margin-bottom:18px">
+      <div class="slider-wrap">
+        <label>🔊 Volume <span class="slider-val" id="volVal">100%</span></label>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="1"
+          oninput="document.getElementById('volVal').textContent=Math.round(this.value*100)+'%'">
+      </div>
+    </div>
+
+    <!-- Textarea -->
+    <div class="textarea-wrap">
+      <textarea id="textInput" placeholder="Type or paste your text here..." maxlength="5000"
+        oninput="document.getElementById('charCount').textContent=this.value.length+' / 5000'"></textarea>
+      <div class="char-count" id="charCount">0 / 5000</div>
+    </div>
+
+    <!-- Playback Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-primary"   id="speakBtn"  onclick="speak()">▶ Speak</button>
+      <button class="btn btn-secondary" id="pauseBtn"  onclick="togglePause()" disabled>⏸ Pause</button>
+      <button class="btn btn-secondary" id="stopBtn"   onclick="stopSpeech()" disabled>⏹ Stop</button>
+      <button class="btn btn-secondary"                onclick="clearText()">🗑 Clear</button>
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section">
+      <div class="dl-title">⬇️ Download Audio</div>
+      <div class="download-btns">
+        <button class="dl-btn" id="dlWebm" onclick="startRecord('webm')">
+          🎙 Record &amp; Download <span class="fmt">WEBM</span>
+        </button>
+        <button class="dl-btn" id="dlWav" onclick="startRecord('wav')">
+          🎵 Record &amp; Download <span class="fmt">WAV</span>
+        </button>
+      </div>
+      <div class="rec-note" id="recNote">
+        💡 Click a Record button — VoiceFlow speaks your text and captures the audio for download.
+        You may be prompted to share your screen/tab audio in Chrome.
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualizer -->
+  <div class="card visualizer-card">
+    <div class="bars">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <div class="status-text" id="statusText">Ready to speak your text</div>
+  </div>
+
+  <footer>Powered by Web Speech API &amp; MediaRecorder &nbsp;·&nbsp; Best in Chrome, Edge &amp; Safari <br>made by: NLBN</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
+
